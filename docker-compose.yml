@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: stockpet-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: stockpet
+      POSTGRES_PASSWORD: stockpet
+      POSTGRES_DB: stockpet
+    volumes:
+      - stockpet_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  stockpet_pgdata:
