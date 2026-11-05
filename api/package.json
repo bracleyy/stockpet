@@ -12,7 +12,8 @@
     "format": "prettier --write src",
     "migrate": "node-pg-migrate up --migrations-dir src/db/migrations",
     "migrate:down": "node-pg-migrate down --migrations-dir src/db/migrations",
-    "migrate:create": "node-pg-migrate create --migrations-dir src/db/migrations"
+    "migrate:create": "node-pg-migrate create --migrations-dir src/db/migrations",
+    "seed": "tsx src/db/seed.ts"
   },
   "keywords": [],
   "author": "",
