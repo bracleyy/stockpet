@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { pool } from "./pool.js";
+import bcrypt from "bcrypt";
 
 async function seed() {
     await pool.query(`
@@ -13,12 +14,14 @@ async function seed() {
     ('Hygiène'),
     ('Aquariophilie')
 `);
-await pool.query(`
-    INSERT INTO users (email, password_hash, full_name, role) VALUES
-      ('admin@stockpet.local', 'dev-hash', 'Karim Admin', 'admin'),
-      ('manager@stockpet.local', 'dev-hash', 'Sara Manager', 'manager'),
-      ('seller@stockpet.local', 'dev-hash', 'Youssef Seller', 'seller')
-  `);
+const passwordHash = await bcrypt.hash("password123", 10);
+await pool.query(
+  `INSERT INTO users (email, password_hash, full_name, role) VALUES
+    ('admin@stockpet.local', $1, 'Karim Admin', 'admin'),
+    ('manager@stockpet.local', $1, 'Sara Manager', 'manager'),
+    ('seller@stockpet.local', $1, 'Youssef Seller', 'seller')`,
+  [passwordHash],
+);
   
   await pool.query(`
     INSERT INTO suppliers (name, phone, email) VALUES
