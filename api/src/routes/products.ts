@@ -4,9 +4,95 @@ import { createProductSchema } from "../schemas/product.js";
 
 export const productsRouter = Router();
 
-productsRouter.get("/", async (_req, res) => {
-  const result = await pool.query( "SELECT * FROM products WHERE is_active = true");
-  res.json(result.rows);
+productsRouter.get("/", async (req, res) => {
+  const page = Number(req.query.page) || 1;
+  const pageSize = Math.min(Number(req.query.pageSize) || 20, 100);
+  const offset = (page - 1) * pageSize;
+
+  const conditions: string[] = [];
+  const params: unknown[] = [];
+  let i = 1;
+
+  if (req.query.is_active === "all") {
+    // no is_active filter
+  } else if (req.query.is_active === "false") {
+    conditions.push("is_active = false");
+  } else {
+    conditions.push("is_active = true");
+  }
+
+  if (typeof req.query.q === "string" && req.query.q.trim() !== "") {
+    conditions.push(`name ILIKE $${i}`);
+    params.push(`%${req.query.q.trim()}%`);
+    i += 1;
+  }
+
+  if (typeof req.query.category_id === "string" && req.query.category_id !== "") {
+    conditions.push(`category_id = $${i}`);
+    params.push(req.query.category_id);
+    i += 1;
+  }
+
+  if (req.query.low_stock === "true") {
+    conditions.push(`(
+      SELECT COALESCE(SUM(sm.quantity), 0)
+      FROM stock_movements sm
+      WHERE sm.product_id = products.id
+    ) <= products.low_stock_threshold`);
+  }
+
+  const where =
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  const allowedSorts: Record<string, string> = {
+    name: "name",
+    sale_price_cents: "sale_price_cents",
+    purchase_price_cents: "purchase_price_cents",
+    created_at: "created_at",
+  };
+
+  let orderBy = "created_at DESC";
+  const sortRaw = typeof req.query.sort === "string" ? req.query.sort : "";
+  if (sortRaw) {
+    const descending = sortRaw.startsWith("-");
+    const key = descending ? sortRaw.slice(1) : sortRaw;
+    const column = allowedSorts[key];
+
+    if (!column) {
+      return res.status(400).json({
+        error: {
+          code: "INVALID_SORT",
+          message: "Sort field not allowed",
+          details: null,
+        },
+      });
+    }
+
+    orderBy = `${column} ${descending ? "DESC" : "ASC"}`;
+  }
+
+  const listParams = [...params, pageSize, offset];
+  const result = await pool.query(
+    `SELECT * FROM products
+     ${where}
+     ORDER BY ${orderBy}
+     LIMIT $${i} OFFSET $${i + 1}`,
+    listParams,
+  );
+
+  const countResult = await pool.query(
+    `SELECT COUNT(*)::int AS total
+     FROM products
+     ${where}`,
+    params,
+  );
+
+  res.json({
+    items: result.rows,
+    total: countResult.rows[0].total,
+    page,
+    pageSize,
+  });
 });
 productsRouter.post("/", async (req, res) => {
     const parsed = createProductSchema.safeParse(req.body);

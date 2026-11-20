@@ -28,6 +28,12 @@ await pool.query(`
       ('ZooDistri', '0522000004', 'cmd@zoodistri.ma')
   `);
   await pool.query(`
+    INSERT INTO customers (full_name, phone, email) VALUES
+      ('Fatima Zahra', '0611000001', 'fatima@example.com'),
+      ('Omar Benali', '0611000002', 'omar@example.com'),
+      ('Sara Idrissi', '0611000003', NULL)
+  `);
+  await pool.query(`
     INSERT INTO products (sku, name, category_id, purchase_price_cents, sale_price_cents, low_stock_threshold, expiry_date) VALUES
       ('CRO-001', 'Croquettes chien adulte 10kg', (SELECT id FROM categories WHERE name = 'Croquettes'), 18000, 24900, 5, '2027-06-01'),
       ('CRO-002', 'Croquettes chat stérilisé 2kg', (SELECT id FROM categories WHERE name = 'Croquettes'), 6500, 9900, 8, '2027-03-15'),
