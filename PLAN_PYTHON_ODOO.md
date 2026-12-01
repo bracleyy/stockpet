@@ -1,37 +1,20 @@
-# Plan Python + Odoo — objectifs jour par jour (20 octobre 2026 → 9 janvier 2027)
+# Plan Odoo — objectifs jour par jour (1er décembre 2026 → 6 février 2027)
 
-> C'est le pendant de `PLAN_STOCKPET.md` pour le **bloc du matin (07:00 – 12:00)**.
-> Les heures sont celles de ton téléphone (GMT). Le calendrier global est dans `PLANNING_HORAIRES.md`.
-> Chaque jour a un **objectif**, un **contenu**, un **livrable** et une **question de contrôle**.
+> Version 2, réécrite le 1er décembre 2026. Elle remplace le plan du 20 octobre.
+> C'est le plan du **bloc du matin (07:00 – 12:00)**. Le calendrier complet (matin, après-midi, candidatures) est dans `PLANNING_HORAIRES.md`.
+> Les heures sont celles de ton téléphone (GMT).
+> Chaque jour a un **objectif**, un **contenu**, un **livrable** et une question **« Je sais expliquer »**.
 
 ---
 
-## 0. Est-ce le bon rythme ? Mon évaluation honnête
+## 0. Ce qui a changé par rapport à la version 1
 
-**Python (20 – 31 octobre) : rythme correct, plutôt confortable.**
-- Practical Python représente environ 25 à 35 heures de travail (c'est mon estimation, pas un chiffre officiel).
-- Tu as 8 matinées de 4 h, donc environ 32 h. Comme tu connais déjà JavaScript, tu peux même aller un peu plus vite.
-- Le vrai risque n'est pas la vitesse. C'est de **lire sans taper**. Règle : tu tapes chaque exemple et tu fais chaque exercice.
+- **Python est fait** (Practical Python terminé). On commence directement par Odoo.
+- **Odoo devient la priorité.** StockPet passe à l'après-midi jusqu'au 11 décembre seulement (J11 à J14 + clôture du backend), puis il est **mis en pause**. L'ancien plan faisait avancer les deux à plein régime : c'était trop.
+- **Ton atout :** tu as travaillé comme magasinier sur Odoo. Tu connais déjà les réceptions, les transferts, les inventaires et les livraisons côté utilisateur. Le plan s'appuie dessus : quand tu codes, relie toujours le code à ce que tu voyais à l'écran en entrepôt.
+- **Candidatures :** préparation du CV le 5 décembre, liste de cibles le 12, premiers envois **à partir du 14 décembre** (rythme léger), rythme soutenu **à partir du 4 janvier**.
 
-**Tutoriel Odoo (2 – 20 novembre) : rythme serré mais réaliste.**
-- 15 chapitres en 13 matinées, soit 1 à 2 chapitres par jour.
-- Les chapitres les plus denses sont le **7** (relations), le **8** (champs calculés), le **11** (finitions) et le **12** (héritage). Ils ont chacun une matinée entière.
-- Le risque principal est l'installation d'Odoo sous Windows (le 2 novembre). Si elle te coûte 2 jours, tout se décale. C'est pour ça qu'il y a une marge de 2 semaines à la fin.
-
-**Module animalerie (3 – 18 décembre) : la partie la plus serrée.**
-- Deux semaines pour concevoir, coder, tester et documenter un vrai module, c'est ambitieux.
-- La marge de fin décembre (28 déc – 9 jan) sert à ça.
-
-**Charge globale : lourde.**
-- Environ 8 h de travail par jour, 6 jours sur 7, soit près de 50 h par semaine. C'est tenable 2 à 3 semaines. Après, la fatigue s'accumule.
-- Test de contrôle le **samedi 7 novembre** : si tu as eu plus de 2 jours de mauvaise forme ou de mauvais sommeil, réduis StockPet d'une heure par jour. Ne réduis pas le matin.
-
-**Comment savoir si tu es dans le bon rythme (chaque soir) :**
-- Tu réponds aux questions **« Je sais expliquer »** du jour, sans notes. Si oui, tu es dans le rythme.
-- Si tu échoues 2 jours de suite, ajoute une demi-journée : le jour suivant commence par refaire la notion qui bloque.
-- Si tu finis tout avant 11:00 pendant toute une semaine, avance le jour suivant, mais **ne saute jamais** le bloc « refaire de mémoire ».
-
-**Je ne peux pas te promettre un job en 2 ou 3 mois.** Ce planning te donne un profil solide pour postuler à partir du 2 novembre. La date d'embauche dépend du marché et des recruteurs, pas de toi seul.
+**Version d'Odoo :** utilise la dernière version stable proposée par l'image Docker officielle et la documentation **de la même version** (sélecteur de version en haut de la doc). Note dans `docs/decisions.md` laquelle tu as choisie. Quand tu regardes les offres d'emploi, note aussi les versions demandées : beaucoup de clients tournent encore sur des versions plus anciennes.
 
 ---
 
@@ -39,383 +22,278 @@
 
 1. **07:00 – 10:00 : contenu nouveau.** Lis, tape, exécute, casse, répare.
 2. **10:00 – 11:00 : vraie pause.** Marche, air frais, pas d'écran.
-3. **11:00 – 12:00 : refaire de mémoire.** Sans regarder la documentation. Fichier vide.
-4. **Pas d'IA le matin**, sauf pour comprendre un message d'erreur après 20 minutes de recherche (l'IA t'explique le message, elle n'écrit pas le code).
-5. **N'ouvre jamais la solution du tutoriel Odoo** (le dépôt GitHub des tutoriels) avant d'avoir bloqué plus de 30 minutes.
-6. **Deux dépôts Git séparés pour le matin :**
-   - `python-practice` (tes exercices de Practical Python).
-   - `odoo-estate` (le module immobilier du tutoriel), puis `odoo-petshop` (ton module animalerie).
-7. **Chaque soir :** un commit, 5 lignes de journal, la question de contrôle.
+3. **11:00 – 12:00 : refaire de mémoire.** Fichier vide, sans regarder la documentation.
+4. **Pas d'IA le matin**, sauf pour comprendre un message d'erreur après 20 minutes de recherche (l'IA explique le message, elle n'écrit pas le code).
+5. **N'ouvre jamais la solution du tutoriel** avant d'avoir bloqué plus de 30 minutes.
+6. **Dépôts Git :** `odoo-dev` (ton environnement Docker), `odoo-estate` (le module immobilier du tutoriel), puis `odoo-petshop` (ton module animalerie). Une branche par chapitre ou par fonctionnalité, comme dans StockPet.
+7. **Chaque soir :** un commit, 5 lignes de journal, la question « Je sais expliquer » du jour.
 
-Les sous-sections de Practical Python peuvent légèrement varier. Suis la table des matières du site.
-
----
-
-## 2. Semaines 1 et 2 — Python (Practical Python)
-
-> Source : https://dabeaz-course.github.io/practical-python/Notes/Contents.html
-
-### A0 — Mar 20 oct (13:00 – 16:15, après l'installation)
-- **Objectif :** avoir un environnement Python propre et écrire ton premier programme.
-- **Contenu :** section 0 (Course Setup : télécharger les fichiers du cours) et sections 1.1 à 1.3 (premier programme, nombres, chaînes de base).
-- **Livrable :** dossier `python-practice` créé, premier commit.
-- **Je sais expliquer :** comment lancer un script Python, la différence entre `int`, `float` et `str`.
-
-### A1 — Mer 21 oct
-- **Objectif :** manipuler du texte, des listes et des fichiers.
-- **Contenu :** sections 1.4 à 1.7 (chaînes, listes, fichiers, fonctions) + tous les exercices. 11:00 : refaire la lecture du fichier `portfolio.csv` de mémoire.
-- **Livrable :** un script qui lit un fichier CSV et calcule un total.
-- **Je sais expliquer :** comment ouvrir et fermer un fichier proprement (`with`), ce que fait `split()`.
-
-### A2 — Jeu 22 oct
-- **Objectif :** maîtriser les structures de données.
-- **Contenu :** section 2.1 à 2.4 (types de données, conteneurs, formatage, séquences) + exercices. 11:00 : refaire un tri de dictionnaires sans aide.
-- **Livrable :** programme qui stocke des données dans des tuples, listes et dictionnaires.
-- **Je sais expliquer :** quand choisir une liste, un dictionnaire, un tuple ou un ensemble.
-
-### A3 — Ven 23 oct (07:00 – 11:45)
-- **Objectif :** écrire du Python « idiomatique ».
-- **Contenu :** section 2.5 à 2.7 (collections, compréhensions de listes, modèle d'objets) + exercices.
-- **Livrable :** le même programme qu'hier, réécrit avec des compréhensions.
-- **Je sais expliquer :** ce qu'est une compréhension de liste, la différence entre copier une liste et copier la référence.
-
-### A4 — Sam 24 oct (07:00 – 11:00, sans IA)
-- **Objectif :** vérifier ce qui reste en mémoire.
-- **Contenu :** réécris depuis un fichier vide 3 petits programmes de la semaine (lecture CSV, regroupement par clé, tri).
-- **Livrable :** les 3 programmes + une note : ce qui a bloqué.
-- **Je sais expliquer :** tout ce qui précède, sans notes. Si tu bloques, relis la section concernée lundi matin.
-
-### A5 — Lun 26 oct
-- **Objectif :** organiser un programme en fonctions et gérer les erreurs.
-- **Contenu :** section 3.1 à 3.3 (scripts, fonctions avancées, vérification des erreurs).
-- **Livrable :** un script structuré en fonctions, avec `try` / `except`.
-- **Je sais expliquer :** pourquoi on lève une exception au lieu de renvoyer `None`.
-
-### A6 — Mar 27 oct
-- **Objectif :** découper le code en modules.
-- **Contenu :** section 3.4 à 3.6 (modules, point d'entrée, discussion de conception), début de la section 4.1 (classes).
-- **Livrable :** ton programme découpé en au moins 2 fichiers qui s'importent.
-- **Je sais expliquer :** à quoi sert `if __name__ == "__main__"`.
-
-### A7 — Mer 28 oct
-- **Objectif :** comprendre les classes. C'est la base de **tout** Odoo.
-- **Contenu :** section 4 (classes, héritage, méthodes spéciales, exceptions) + exercices.
-- **Livrable :** une classe `Stock` avec héritage et `__repr__`.
-- **Je sais expliquer :** `self`, `__init__`, `super()`, la différence entre une classe et une instance.
-
-### A8 — Jeu 29 oct
-- **Objectif :** comprendre comment Python fonctionne en interne, et les générateurs.
-- **Contenu :** section 5 (dictionnaires et objets, encapsulation) + section 6 (itération, générateurs). Lis la section 6 plus vite.
-- **Livrable :** un générateur qui lit un gros fichier ligne par ligne.
-- **Je sais expliquer :** pourquoi `obj.__dict__` existe, la différence entre une liste et un générateur.
-
-### A9 — Ven 30 oct (07:00 – 11:45)
-- **Objectif :** les décorateurs (omniprésents dans Odoo : `@api.depends`, `@api.model`) et les tests.
-- **Contenu :** section 7 (arguments variables, fonctions anonymes, décorateurs, méthodes statiques et de classe) + section 8 (tests, logs, débogage).
-- **Livrable :** un décorateur écrit par toi, et un test `unittest` qui passe.
-- **Je sais expliquer :** ce que fait `@decorateur` au-dessus d'une fonction, `*args` et `**kwargs`.
-
-### A10 — Sam 31 oct (07:00 – 11:00, sans IA)
-- **Objectif :** clore Python et passer un test complet.
-- **Contenu :** section 9 (paquets, environnements virtuels `venv`, `pip`) + 6 exercices **Exercism** (piste Python) sans aide.
-- **Livrable :** un `venv` fonctionnel + 6 exercices validés.
-- **Je sais expliquer :** pourquoi on utilise un `venv`.
-- **Contrôle de rythme :** si moins de 4 exercices sur 6 passent, passe le lundi 2 novembre matin en rattrapage et décale l'installation d'Odoo au mardi.
+**Comment savoir si tu es dans le rythme :**
+- Tu réponds à la question du jour sans notes, à voix haute : tu es dans le rythme.
+- Tu échoues 2 jours de suite : le jour suivant commence par refaire la notion qui bloque (le planning se décale, ce n'est pas grave).
+- Tu as plus de 3 jours de retard : on ajuste le planning ensemble. Ne saute jamais les samedis « refaire sans IA ».
 
 ---
 
-## 3. Semaines 3 à 5 — Tutoriel officiel Odoo (Server framework 101)
+## 2. Semaine 1 (1er – 5 décembre) — Installation et premiers chapitres
 
-> Source : https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101.html
-> Tu construis un module de gestion immobilière, chapitre après chapitre. Les chapitres dépendent les uns des autres.
+> Source : tutoriel officiel **Server framework 101** (documentation développeur d'Odoo, rubrique *Tutorials*).
 
-### A11 — Lun 2 nov
-- **Objectif :** avoir Odoo 19 qui tourne chez toi.
-- **Contenu :** suivre le **Setup guide** (adapter l'environnement, lancer le serveur avec `odoo-bin`, se connecter, activer le mode développeur, outils PostgreSQL). Sous Windows, on décidera ensemble entre WSL2 et Windows natif.
-- **Livrable :** Odoo ouvert dans le navigateur avec une base de données vide.
-- **Je sais expliquer :** les rôles de `odoo-bin`, de PostgreSQL et de `--addons-path`.
+### O1 — Mar 1er déc
+- **Objectif :** avoir Odoo qui tourne chez toi, avec un dossier pour tes modules.
+- **Contenu :** dans un nouveau dépôt `odoo-dev`, écris un `docker-compose.yml` avec deux services : PostgreSQL et Odoo (image officielle). Monte un dossier local `addons/` dans le conteneur Odoo pour tes modules, et un fichier de configuration `odoo.conf`. Crée une base, active le **mode développeur**, installe les applications Ventes et Inventaire avec les données de démonstration.
+- **Livrable :** `docker compose up -d` démarre Odoo, accessible dans le navigateur. README de 10 lignes : comment démarrer, comment redémarrer Odoo après un changement de code, comment mettre à jour un module.
+- **Je sais expliquer :** le rôle de PostgreSQL, du serveur Odoo et de l'`addons_path` ; pourquoi il faut redémarrer ou mettre à jour le module après un changement.
+- **Piège :** les droits de fichiers sur le dossier monté. Si Odoo ne voit pas ton module, vérifie d'abord le chemin dans `odoo.conf` et le contenu du conteneur.
 
-### A12 — Mar 3 nov
-- **Objectif :** comprendre l'architecture d'Odoo et créer la structure du module.
-- **Contenu :** **chap. 1** (architecture multi-tiers, modules) et **chap. 2** (une nouvelle application, structure du dossier de module, `__manifest__.py`).
-- **Livrable :** le module `estate` installable (vide).
-- **Je sais expliquer :** ce que contient un module Odoo, le rôle de `__manifest__.py`.
+### O2 — Mer 2 déc
+- **Objectif :** comprendre l'architecture d'Odoo et créer la structure d'un module.
+- **Contenu :** **chap. 1** (architecture multi-tiers, modules) et **chap. 2** (nouvelle application, structure du dossier, `__manifest__.py`).
+- **Livrable :** le module `estate` installable (vide), commit dans `odoo-estate`.
+- **Je sais expliquer :** ce que contient un module, le rôle de `__manifest__.py` et de `__init__.py`.
 
-### A13 — Mer 4 nov
-- **Objectif :** créer ton premier modèle et sécuriser l'accès.
+### O3 — Jeu 3 déc
+- **Objectif :** créer ton premier modèle et ouvrir son accès.
 - **Contenu :** **chap. 3** (ORM, types de champs) et **chap. 4** (fichiers CSV, droits d'accès).
-- **Livrable :** le modèle `estate.property` avec ses champs et son fichier `ir.model.access.csv`.
-- **Je sais expliquer :** ce qu'est l'ORM, pourquoi sans droits d'accès un modèle est invisible.
+- **Livrable :** le modèle `estate.property` avec ses champs et `ir.model.access.csv`.
+- **Je sais expliquer :** ce qu'est l'ORM et quelle table il crée dans PostgreSQL (va la voir avec `psql`, compare avec tes migrations StockPet) ; pourquoi un modèle sans droits d'accès est invisible.
 
-### A14 — Jeu 5 nov
+### O4 — Ven 4 déc (07:00 – 11:45)
 - **Objectif :** voir ton modèle dans l'interface.
 - **Contenu :** **chap. 5** (fichiers XML, actions, menus, valeurs par défaut) et **chap. 6** (vues liste, formulaire, recherche, domaines).
-- **Livrable :** menus + vues liste, formulaire et recherche pour les biens.
-- **Je sais expliquer :** la chaîne menu → action → vue, ce qu'est un domaine.
+- **Livrable :** menus + vues liste, formulaire et recherche des biens.
+- **Je sais expliquer :** la chaîne menu → action → vue ; ce qu'est un domaine (`[('state', '=', 'new')]`).
 
-### A15 — Ven 6 nov (07:00 – 11:45)
-- **Objectif :** relier des modèles entre eux.
-- **Contenu :** **chap. 7** (Many2one, Many2many, One2many). C'est un chapitre dense : prends ta matinée.
-- **Livrable :** modèles `estate.property.type`, `estate.property.tag`, `estate.property.offer` reliés.
-- **Je sais expliquer :** la différence entre Many2one, One2many et Many2many, et quel côté porte la clé en base.
-
-### A16 — Sam 7 nov (07:00 – 11:00, sans IA)
-- **Objectif :** vérifier que tu sais refaire seul les chapitres 2 à 4.
-- **Contenu :** refais un module vide avec un modèle, des champs, des droits, depuis zéro.
-- **Livrable :** un mini-module refait sans aide.
-- **Contrôle de rythme :** c'est le **test de fatigue** (voir §0).
-
-### A17 — Lun 9 nov
-- **Objectif :** automatiser des calculs dans le modèle.
-- **Contenu :** **chap. 8** (champs calculés avec `@api.depends`, fonction inverse, onchange).
-- **Livrable :** surface totale, meilleure offre, date limite calculées.
-- **Je sais expliquer :** la différence entre un champ calculé et un `onchange`, pourquoi `@api.depends` est nécessaire.
-
-### A18 — Mar 10 nov
-- **Objectif :** ajouter des actions et des garde-fous.
-- **Contenu :** **chap. 9** (boutons d'action, types d'actions) et **chap. 10** (contraintes SQL et Python).
-- **Livrable :** boutons « Vendu » / « Annuler » et contraintes (prix positif, etc.).
-- **Je sais expliquer :** quand utiliser une contrainte SQL plutôt que Python.
-
-### A19 — Mer 11 nov
-- **Objectif :** améliorer les vues.
-- **Contenu :** **chap. 11** (vues inline, widgets, ordre des listes, boutons de statistiques).
-- **Livrable :** vues soignées (badges, ordre, boutons de statistiques).
-- **Je sais expliquer :** ce qu'est une vue inline, ce que fait un widget.
-
-### A20 — Jeu 12 nov
-- **Objectif :** étendre Odoo sans modifier son code. C'est **le cœur du métier**.
-- **Contenu :** **chap. 12** (héritage Python, de modèles, de vues).
-- **Livrable :** un module qui étend `res.users` et la vue utilisateur.
-- **Je sais expliquer :** `_inherit` pour étendre un modèle, comment on étend une vue avec XPath.
-
-### A21 — Ven 13 nov (07:00 – 11:45)
-- **Objectif :** faire dialoguer ton module avec un autre.
-- **Contenu :** **chap. 13** (exemple : création d'une facture depuis ton module, module de liaison avec la comptabilité).
-- **Livrable :** à la vente d'un bien, une facture est créée.
-- **Je sais expliquer :** comment un module en appelle un autre (dépendances dans le manifeste).
-
-### A22 — Sam 14 nov (07:00 – 11:00, sans IA)
-- **Objectif :** vérifier les chapitres 7 à 10.
-- **Contenu :** refais depuis zéro des relations, un champ calculé, une action et une contrainte.
-- **Livrable :** le mini-module refait.
-
-### A23 — Lun 16 nov
-- **Objectif :** terminer le tutoriel.
-- **Contenu :** **chap. 14** (QWeb, vue kanban) et **chap. 15** (conventions de code, tests sur le runbot).
-- **Livrable :** vue kanban pour les biens. Tutoriel terminé.
-- **Je sais expliquer :** ce qu'est QWeb, deux règles de style de code Odoo.
-
-### A24 — Mar 17 nov
-- **Objectif :** savoir tester un module.
-- **Contenu :** tutoriel **Safeguard your code with unit tests** (exécuter des tests, écrire un test).
-- **Livrable :** 3 tests Python qui passent pour le module immobilier.
-- **Je sais expliquer :** comment lancer les tests d'un module, ce que fait `TransactionCase`.
-
-### A25 — Mer 18 nov (jour test, sans regarder)
-- **Objectif :** mesurer ce qui est vraiment acquis.
-- **Contenu :** refais le module immobilier depuis zéro en 4 h : modèles, vues, sécurité, une relation, un champ calculé.
-- **Livrable :** le module refait, plus la liste de ce qui a bloqué.
-- **Je sais expliquer :** tout le module. Ce que tu n'arrives pas à refaire = les points à retravailler cette semaine.
+### O5 — Sam 5 déc (07:00 – 11:00, sans IA)
+- **Objectif :** vérifier que tu sais refaire seul les chapitres 2 à 6.
+- **Contenu :** depuis un dossier vide : un module avec un modèle, 5 champs, les droits, un menu et deux vues.
+- **Livrable :** le mini-module + une note : ce qui a bloqué.
 
 ---
 
-## 4. Semaines 5 et 6 — OWL, données, sécurité, lecture de code
+## 3. Semaine 2 (7 – 12 décembre) — Le cœur du tutoriel
 
-### A26 — Jeu 19 nov
+### O6 — Lun 7 déc
+- **Objectif :** relier des modèles entre eux.
+- **Contenu :** **chap. 7** (Many2one, One2many, Many2many). Chapitre dense : toute la matinée.
+- **Livrable :** `estate.property.type`, `estate.property.tag`, `estate.property.offer` reliés.
+- **Je sais expliquer :** la différence entre Many2one, One2many et Many2many, et quelle table porte la clé étrangère (regarde dans `psql`).
+
+### O7 — Mar 8 déc
+- **Objectif :** automatiser des calculs.
+- **Contenu :** **chap. 8** (champs calculés avec `@api.depends`, fonction inverse, `onchange`).
+- **Livrable :** surface totale, meilleure offre et date limite calculées.
+- **Je sais expliquer :** la différence entre un champ calculé et un `onchange` ; pourquoi `@api.depends` est nécessaire ; ce que veut dire `store=True`.
+
+### O8 — Mer 9 déc
+- **Objectif :** ajouter des actions et des garde-fous.
+- **Contenu :** **chap. 9** (boutons d'action) et **chap. 10** (contraintes SQL et Python).
+- **Livrable :** boutons « Vendu » / « Annuler » et contraintes (prix positif, prix de vente ≥ 90 % du prix attendu).
+- **Je sais expliquer :** quand choisir une contrainte SQL plutôt qu'une contrainte Python. Lien avec StockPet : tes `CHECK` en base.
+
+### O9 — Jeu 10 déc
+- **Objectif :** des vues propres.
+- **Contenu :** **chap. 11** (vues inline, widgets, ordre des listes, boutons de statistiques, décorations).
+- **Livrable :** vues soignées (badges de statut, ordre, bouton de statistiques).
+- **Je sais expliquer :** ce qu'est une vue inline et ce que fait un widget.
+
+### O10 — Ven 11 déc (07:00 – 11:45)
+- **Objectif :** étendre Odoo sans modifier son code. **C'est le cœur du métier de développeur Odoo.**
+- **Contenu :** **chap. 12** (héritage Python, `_inherit`, héritage de vues avec XPath).
+- **Livrable :** extension de `res.users` (liste des biens d'un agent) et de sa vue.
+- **Je sais expliquer :** `_inherit` pour étendre un modèle existant ; comment on insère un champ dans une vue existante avec XPath ; pourquoi on ne modifie jamais le code source d'Odoo.
+
+### O11 — Sam 12 déc (07:00 – 11:00, sans IA)
+- **Objectif :** vérifier les chapitres 7 à 12.
+- **Contenu :** depuis zéro : deux modèles reliés, un champ calculé, un bouton, une contrainte, une extension avec `_inherit`.
+- **Livrable :** le mini-module refait + la liste de ce qui a bloqué.
+
+---
+
+## 4. Semaine 3 (14 – 19 décembre) — Fin du tutoriel, tests, sécurité
+
+À partir de cette semaine, **les après-midi passent au fonctionnel Odoo** (voir `PLANNING_HORAIRES.md`).
+
+### O12 — Lun 14 déc
+- **Objectif :** faire dialoguer ton module avec un autre.
+- **Contenu :** **chap. 13** (module de liaison : créer une facture à la vente d'un bien).
+- **Livrable :** module `estate_account` : la vente d'un bien crée une facture.
+- **Je sais expliquer :** pourquoi on fait un module de liaison au lieu d'ajouter `account` dans les dépendances d'`estate` ; ce que fait `super()` dans une méthode surchargée.
+
+### O13 — Mar 15 déc
+- **Objectif :** terminer le tutoriel.
+- **Contenu :** **chap. 14** (QWeb, vue kanban) et **chap. 15** (conventions de code).
+- **Livrable :** vue kanban des biens. **Tutoriel terminé.**
+- **Je sais expliquer :** ce qu'est QWeb ; deux règles de style de code Odoo.
+
+### O14 — Mer 16 déc
+- **Objectif :** savoir tester un module.
+- **Contenu :** tutoriel **« Safeguard your code with unit tests »**.
+- **Livrable :** au moins 3 tests qui passent (une contrainte, un champ calculé, une action).
+- **Je sais expliquer :** comment lancer les tests d'un module ; ce que fait `TransactionCase` (et le lien avec les transactions de StockPet).
+
+### O15 — Jeu 17 déc
+- **Objectif :** données et sécurité.
+- **Contenu :** tutoriels **« Define module data »** puis **« Restrict access to data »** (groupes, droits d'accès, règles d'enregistrement).
+- **Livrable :** données de démonstration chargées + une règle d'enregistrement (chaque agent ne voit que ses biens).
+- **Je sais expliquer :** données maîtres vs démonstration ; identifiant XML ; droit d'accès vs règle d'enregistrement. Lien avec StockPet : le `seller` qui ne voit pas les prix d'achat (R11).
+
+### O16 — Ven 18 déc (07:00 – 11:45, sans regarder)
+- **Objectif :** mesurer ce qui est vraiment acquis.
+- **Contenu :** refais le module immobilier depuis zéro en 4 h : modèles, relations, vues, sécurité, un champ calculé, une contrainte, un test.
+- **Livrable :** le module refait + la liste de ce que tu n'as pas su refaire (ce sont tes points à retravailler).
+
+### O17 — Sam 19 déc (07:00 – 11:00, sans IA)
+- **Objectif :** bilan n°1.
+- **Contenu :** réponds à voix haute, en anglais, aux questions du bilan n°1 (`PLANNING_HORAIRES.md`, §8). Enregistre-toi.
+- **Livrable :** l'enregistrement + la liste des trous.
+
+---
+
+## 5. Semaine 4 (21 – 26 décembre) — OWL, lecture de code, conception
+
+### O18 — Lun 21 déc
 - **Objectif :** comprendre OWL, le framework JavaScript d'Odoo.
-- **Contenu :** tutoriel **Discover the web framework, chap. 1 (Owl components)**, étapes 1 à 14 (compteur, carte, liste de tâches, slots).
-- **Livrable :** module `awesome_owl` avec les 14 étapes.
-- **Je sais expliquer :** ce qu'est un composant, les props, le cycle de vie.
+- **Contenu :** tutoriel **« Discover the web framework », chap. 1 (Owl components)**. Tu connais React : compare à chaque étape (composant, props, état, cycle de vie).
+- **Livrable :** module `awesome_owl` avec les étapes du chapitre.
+- **Je sais expliquer :** ce qu'est un composant OWL, les props, et une différence avec React.
 
-### A27 — Ven 20 nov (07:00 – 11:45)
-- **Objectif :** construire un tableau de bord dans l'interface d'Odoo.
+### O19 — Mar 22 déc
+- **Objectif :** un tableau de bord dans Odoo.
 - **Contenu :** **chap. 2 (Build a dashboard)**, étapes 1 à 6 (layout, services, appels serveur, cache, graphique).
 - **Livrable :** module `awesome_dashboard` avec graphique.
-- **Je sais expliquer :** ce qu'est un service OWL.
+- **Je sais expliquer :** ce qu'est un service OWL ; comment le front appelle le serveur.
 
-### A28 — Sam 21 nov (07:00 – 11:00, sans IA)
-- **Objectif :** premier bilan global.
-- **Contenu :** réponds à voix haute, en anglais, aux questions du bilan n°1 (dans `PLANNING_HORAIRES.md`, §7).
-- **Livrable :** un enregistrement audio + une liste des trous.
-
-### A29 — Lun 23 nov
-- **Objectif :** finir le tableau de bord et apprendre à définir des données.
-- **Contenu :** 07:00 – 08:30 : **chap. 2**, étapes 7 et 8 (mise à jour en temps réel, chargement différé). Les étapes 9 à 12 sont facultatives. 08:30 – 10:00 : tutoriel **Define module data** (données maîtres, données de démonstration, CSV, XML).
-- **Livrable :** un jeu de données de démonstration chargé dans ton module.
-- **Je sais expliquer :** la différence entre données maîtres et données de démonstration, ce qu'est un identifiant XML.
-
-### A30 — Mar 24 nov
-- **Objectif :** maîtriser la sécurité Odoo.
-- **Contenu :** tutoriel **Restrict access to data** (groupes, droits d'accès, règles d'enregistrement). Puis 08:30 : **lecture du module OCA n°1**.
-- **Livrable :** règles d'enregistrement ajoutées à ton module (chaque agent voit ses biens) + notes sur le module lu.
-- **Je sais expliquer :** la différence entre droit d'accès et règle d'enregistrement.
-
-> **Comment lire un module OCA :** choisis-en des petits (moins de 300 lignes de Python, avec des tests) dans des dépôts comme `OCA/product-attribute`, `OCA/sale-workflow`, `OCA/stock-logistics-workflow`. On les choisira ensemble. Pour chacun, lis : le manifeste, les modèles, les vues, la sécurité, les tests. Note 3 motifs récurrents.
-
-### A31 — Mer 25 nov
+### O20 — Mer 23 déc
 - **Objectif :** lire du code professionnel.
-- **Contenu :** **module OCA n°2** (modèles, vues, tests). Écris ensuite 10 lignes : ce que tu aurais fait différemment, et pourquoi.
-- **Livrable :** fiche de lecture n°2.
+- **Contenu :** **lecture de 2 petits modules OCA** (moins de 300 lignes de Python, avec des tests), par exemple dans `OCA/stock-logistics-workflow` ou `OCA/product-attribute`. Pour chacun : manifeste, modèles, vues, sécurité, tests, README.
+- **Livrable :** 2 fiches de lecture + « 3 motifs que je retrouve ».
+- **Je sais expliquer :** comment un module OCA organise ses tests et son README.
 
-### A32 — Jeu 26 nov
-- **Objectif :** reconnaître les motifs récurrents.
-- **Contenu :** **modules OCA n°3 et n°4**. Compare les 4 fiches de lecture.
-- **Livrable :** une page « Les motifs que je retrouve dans OCA ».
-- **Je sais expliquer :** comment un module OCA structure ses tests et son README.
+### O21 — Jeu 24 déc
+- **Objectif :** savoir ce qu'Odoo fait déjà, avant de coder ton module.
+- **Contenu :** dans ta base de démonstration, installe et explore le module standard de **dates de péremption** (`product_expiry`, il dépend de la gestion par lots), les règles de réapprovisionnement et les alertes de stock. Lis aussi son code : modèles étendus, champs ajoutés.
+- **Livrable :** une page « Ce qu'Odoo fait déjà pour une animalerie » (natif / à ajouter).
+- **Je sais expliquer :** pourquoi un client paie un développeur alors qu'Odoo fait déjà beaucoup.
 
-### A33 — Ven 27 nov (07:00 – 11:45)
-- **Objectif :** comprendre le flux de vente d'Odoo comme un fonctionnel.
-- **Contenu :** dans une base de démonstration : devis → commande → livraison → facture → paiement. Note chaque modèle impliqué (`sale.order`, `stock.picking`, `account.move`).
-- **Livrable :** schéma du flux avec les noms de modèles.
-- **Je sais expliquer :** ce qui se passe dans Odoo entre « confirmer le devis » et « payer la facture ».
+### O22 — Ven 25 déc (07:00 – 11:45)
+- **Objectif :** concevoir ton module animalerie sur papier.
+- **Contenu :** reprends la demande de Karim (`PLAN_STOCKPET.md`, §1). Pour chaque besoin : natif Odoo, configuration, ou code à écrire. Décide quels modèles tu étends (`product.template`, `stock.lot`, …) et ce que tu ajoutes (espèce, alertes « périme bientôt » avec délai configurable, tableau de bord, intégration Shopify, assistant de remise).
+- **Livrable :** `docs/odoo-petshop-design.md` dans le dépôt `odoo-petshop` : modèles, champs, dépendances, vues, sécurité, tests prévus.
+- **Je sais expliquer :** pourquoi ton module **étend** les modèles existants au lieu de recréer des tables comme dans StockPet.
 
-### A34 — Sam 28 nov (07:00 – 11:00, sans IA)
-- **Objectif :** revue et bilan du mois.
-- **Contenu :** refais l'extension d'un modèle existant (`_inherit`) et une vue héritée, depuis zéro.
-- **Livrable :** fichier de bilan : acquis / fragile / à revoir.
-
----
-
-## 5. Semaine 7 — Fonctionnel et conception du module animalerie
-
-### A35 — Lun 30 nov
-- **Objectif :** comprendre achats et stock.
-- **Contenu :** dans la base de démonstration : commande d'achat → réception → mouvement de stock → valorisation. Repère `purchase.order`, `stock.move`, `stock.quant`.
-- **Livrable :** schéma du flux achat/stock.
-- **Je sais expliquer :** la différence entre `stock.move` et `stock.quant`.
-
-### A36 — Mar 1 déc
-- **Objectif :** comprendre les bases de la comptabilité.
-- **Contenu :** factures client et fournisseur, paiements, journaux, plan comptable. Reste en lecture et en exploration.
-- **Livrable :** une page de vocabulaire comptable avec les noms Odoo.
-- **Je sais expliquer :** ce qu'est un journal et ce que fait un paiement lettré à une facture.
-
-### A37 — Mer 2 déc
-- **Objectif :** connaître l'écosystème autour du module.
-- **Contenu :** boutique en ligne d'Odoo, connecteurs, fonctions IA et Studio d'Odoo 19 : ce qu'ils font, ce qu'ils ne font pas.
-- **Livrable :** une page « Ce qu'Odoo fait déjà seul ».
-- **Je sais expliquer :** pourquoi un client paie encore un développeur malgré Studio.
-
-### A38 — Jeu 3 déc
-- **Objectif :** concevoir ton module animalerie sur le papier.
-- **Contenu :** reprends le cahier des charges de l'animalerie. Liste ce qu'Odoo fait déjà (produits, stock, achats, ventes) et ce que tu ajoutes (péremption, espèces, alertes, seuils). Décide quels modèles tu étends.
-- **Livrable :** fichier `docs/odoo-petshop-design.md` : modèles, champs, dépendances, vues prévues.
-- **Je sais expliquer :** pourquoi ton module **étend** `product.template` au lieu de recréer un modèle de produit.
-
-### A39 — Ven 4 déc (07:00 – 11:45)
-- **Objectif :** créer la structure du module.
-- **Contenu :** dossier `odoo-petshop`, manifeste, modèles, droits d'accès, groupes de sécurité.
-- **Livrable :** module installable avec ses modèles et ses droits.
-
-### A40 — Sam 5 déc (07:00 – 11:00, sans IA)
-- **Objectif :** vérifier que tu sais refaire la structure du module seul.
-- **Livrable :** structure refaite à partir de zéro, sans regarder.
+### O23 — Sam 26 déc (07:00 – 11:00, sans IA)
+- **Objectif :** revue.
+- **Contenu :** refais de mémoire une extension de modèle (`_inherit`), une vue héritée (XPath) et un composant OWL simple.
 
 ---
 
-## 6. Semaines 8 à 10 — Module animalerie (`odoo-petshop`)
+## 6. Semaines 5 et 6 (28 décembre – 9 janvier) — Module `odoo-petshop`
 
-### A41 — Lun 7 déc
+### O24 — Lun 28 déc
+- **Objectif :** la structure du module.
+- **Contenu :** dossier, manifeste (dépendances : `stock`, `sale`, `purchase`, `product_expiry` selon ta conception), groupes de sécurité, droits d'accès.
+- **Livrable :** module installable, vide mais propre.
+
+### O25 — Mar 29 déc
 - **Objectif :** étendre les produits.
-- **Contenu :** champs sur `product.template` : espèce, date de péremption, seuil d'alerte.
-- **Livrable :** champs visibles dans le formulaire produit.
+- **Contenu :** champs ajoutés (espèce, catégorie animale, délai d'alerte de péremption…) et vues héritées du formulaire produit.
+- **Livrable :** les champs sont visibles et enregistrés.
 
-### A42 — Mar 8 déc
-- **Objectif :** interface propre.
-- **Contenu :** vues liste, formulaire, recherche et menus.
-- **Livrable :** menu « Animalerie » avec 3 vues.
+### O26 — Mer 30 déc
+- **Objectif :** la logique métier.
+- **Contenu :** champs calculés (jours avant péremption, statut « OK / bientôt / périmé »), contraintes, menu « Animalerie » avec vues liste, recherche et filtres (« périme bientôt », « stock bas »).
+- **Livrable :** statut calculé visible et filtrable.
 
-### A43 — Mer 9 déc
-- **Objectif :** logique métier.
-- **Contenu :** champs calculés (jours avant péremption, statut), contraintes, alerte de stock bas.
-- **Livrable :** statut calculé + contrainte testée à la main.
-
-### A44 — Jeu 10 déc
-- **Objectif :** rapports.
-- **Contenu :** tutoriel **Build PDF Reports** : un rapport PDF des produits qui expirent bientôt. Une vue de synthèse (graphique ou kanban).
-- **Livrable :** rapport PDF + vue de synthèse.
-
-### A45 — Ven 11 déc (07:00 – 11:45)
+### O27 — Jeu 31 déc
 - **Objectif :** tests.
-- **Contenu :** au moins 5 tests Python (calcul du statut, contraintes, droits).
+- **Contenu :** au moins 5 tests (calcul du statut, contraintes, droits d'un vendeur).
 - **Livrable :** les tests passent.
 
-### A46 — Sam 12 déc (07:00 – 11:00, sans IA)
-- **Objectif :** revue.
-- **Contenu :** refais un champ calculé et un test depuis zéro.
+### Ven 1er janvier : jour férié, repos.
 
-### A47 — Lun 14 déc
-- **Objectif :** intégration avec une boutique en ligne.
-- **Contenu :** un contrôleur HTTP Odoo qui reçoit un webhook (Shopify ou WooCommerce) et crée une commande. Tu as déjà fait ce principe dans StockPet (J32 à J33).
-- **Livrable :** un endpoint qui reçoit un message de test.
+### O28 — Sam 2 janv (07:00 – 11:00, sans IA)
+- **Objectif :** revue : refais un champ calculé, une vue héritée et un test depuis zéro.
 
-### A48 — Mar 15 déc
-- **Objectif :** fiabiliser l'intégration.
-- **Contenu :** vérification de signature, idempotence, tests.
+### O29 — Lun 4 janv
+- **Objectif :** rapports.
+- **Contenu :** tutoriel **« Build PDF Reports »** : rapport PDF des produits qui périment bientôt.
+- **Livrable :** le rapport s'imprime depuis la liste.
+
+### O30 — Mar 5 janv
+- **Objectif :** un assistant (wizard).
+- **Contenu :** modèle transitoire : « appliquer une remise aux produits qui périment dans N jours ». Cas limites : stock à zéro, produit sans date.
+- **Livrable :** l'assistant fonctionne, avec un test.
+
+### O31 — Mer 6 janv
+- **Objectif :** intégration avec une boutique en ligne, partie 1.
+- **Contenu :** un contrôleur HTTP Odoo qui reçoit un webhook Shopify (ou WooCommerce) : lecture du corps brut, **vérification de la signature HMAC** avant tout traitement.
+- **Livrable :** une requête signée est acceptée, une requête mal signée est refusée.
+
+### O32 — Jeu 7 janv
+- **Objectif :** intégration, partie 2.
+- **Contenu :** création de la commande de vente par SKU, **idempotence** (un webhook reçu deux fois ne crée qu'une commande), SKU inconnu enregistré comme erreur visible, tests.
 - **Livrable :** tests de l'intégration.
+- **Je sais expliquer :** l'idempotence et pourquoi la signature se calcule sur le corps brut.
 
-### A49 — Mer 16 déc
-- **Objectif :** assistant et cas limites.
-- **Contenu :** un wizard (assistant) : par exemple « appliquer une remise sur les produits qui expirent ». Cas limites : stock à zéro, produit sans date.
-- **Livrable :** wizard fonctionnel.
+### O33 — Ven 8 janv (07:00 – 11:45)
+- **Objectif :** tableau de bord.
+- **Contenu :** un tableau de bord OWL (ou une vue graphique/pivot) : produits qui périment, stock bas, top ventes.
+- **Livrable :** tableau de bord accessible depuis le menu Animalerie.
 
-### A50 — Jeu 17 déc
-- **Objectif :** documentation.
-- **Contenu :** README (installation, usage, captures d'écran), manifeste complet.
-- **Livrable :** README publié.
-
-### A51 — Ven 18 déc (07:00 – 11:45)
-- **Objectif :** démonstration en anglais.
-- **Contenu :** vidéo de 3 à 5 minutes : le problème, le module, une démonstration.
-- **Livrable :** vidéo + lien dans le README.
-
-### A52 — Sam 19 déc (07:00 – 11:00)
-- **Objectif :** simulation d'entretien.
-- **Contenu :** entretien complet avec moi, en français puis en anglais.
-- **Livrable :** liste des questions où tu as hésité.
-
-### A53 — Lun 21 déc
-- **Objectif :** respecter les standards OCA.
-- **Contenu :** structure du dépôt, noms de modèles, README au format OCA, tests.
-
-### A54 — Mar 22 déc
-- **Objectif :** première contribution open source.
-- **Contenu :** lire une issue d'un module OCA, proposer une correction ou une amélioration de documentation.
-- **Livrable :** une pull request (même petite).
-
-### A55 — Mer 23 déc
-- **Objectif :** rester à jour.
-- **Contenu :** Odoo 20 est sorti en septembre 2026. Lis les notes de version et repère ce qui change pour tes modules.
-- **Livrable :** une page de différences 19 → 20.
-
-### A56 — Jeu 24 déc
-- **Objectif :** consolider Python pour les entretiens.
-- **Contenu :** décorateurs, générateurs, gestion des exceptions, tests : réécris-les de mémoire.
-
-### A57 — Ven 25 déc
-- **Objectif :** entretien en anglais.
-- **Contenu :** simulation en anglais, enregistrée et réécoutée.
-
-### A58 — Sam 26 déc (sans IA)
-- **Objectif :** bilan complet n°2.
-- **Contenu :** réponds aux questions du §7 de `PLANNING_HORAIRES.md`.
+### O34 — Sam 9 janv (07:00 – 11:00, sans IA)
+- **Objectif :** revue de la semaine.
 
 ---
 
-## 7. Semaines 11 et 12 (28 décembre – 9 janvier) : marge
+## 7. Semaine 7 (11 – 16 janvier) — Qualité et présentation
 
-- **Matins :** rattraper ce qui est en retard. Sinon, approfondir : une seconde intégration, des rapports QWeb, OWL (étapes 9 à 12 du tableau de bord).
-- **Objectif de fin :** un module `odoo-petshop` publié avec tests, README et vidéo, plus StockPet v2.0, plus ton CV à jour, plus des candidatures envoyées depuis le 2 novembre.
+### Lun 11 janv : jour férié (Manifeste de l'Indépendance), à vérifier. Repos ou rattrapage léger.
+
+### O35 — Mar 12 janv
+- **Objectif :** normes OCA.
+- **Contenu :** structure du dépôt, noms de modèles et de fichiers, README au format OCA, `pre-commit` si tu le souhaites.
+- **Livrable :** module aux normes + README (installation, configuration, usage, captures).
+
+### O36 — Mer 13 janv
+- **Objectif :** démonstration en anglais.
+- **Contenu :** vidéo de 3 à 5 minutes : le problème de l'animalerie, ce qu'Odoo fait déjà, ce que ton module ajoute, une démonstration.
+- **Livrable :** vidéo + lien dans le README.
+
+### O37 — Jeu 14 janv
+- **Objectif :** première contribution open source.
+- **Contenu :** une issue d'un module OCA : correction, test manquant ou amélioration de documentation.
+- **Livrable :** une pull request, même petite.
+
+### O38 — Ven 15 janv (07:00 – 11:45)
+- **Objectif :** les versions d'Odoo.
+- **Contenu :** les notes de version entre la version que demandent les offres et la tienne. Ce qui change pour un développeur (vues, OWL, API de l'ORM). Notions de migration d'un module d'une version à l'autre.
+- **Livrable :** une page « Différences entre versions » pour tes entretiens.
+
+### O39 — Sam 16 janv (07:00 – 11:00)
+- **Objectif :** bilan n°2 + simulation d'entretien complète (français puis anglais).
+- **Contenu :** questions du §8 de `PLANNING_HORAIRES.md`.
+- **Livrable :** liste des questions où tu as hésité.
+
+---
+
+## 8. Semaines 8 à 10 (18 janvier – 6 février) — Marge et approfondissement
+
+- **Matins :** d'abord rattraper le retard. Sinon, approfondir selon les offres que tu vois : intégrations API (XML-RPC / JSON-RPC), rapports QWeb avancés, OWL (étapes 9 à 12 du tableau de bord), comptabilité côté développeur, migration d'un module entre deux versions.
+- **Après-midi :** candidatures, entretiens, tests techniques. Si tu as du temps : reprendre StockPet au J15 (voir `PLANNING_HORAIRES.md`).
 - **Dimanches : repos.**
 
 ---
 
-## 8. Récapitulatif des livrables (pour ton portfolio)
+## 9. Récapitulatif des livrables (portfolio)
 
-- `python-practice` : tes exercices Python.
-- `odoo-estate` : le module immobilier du tutoriel (avec tests).
+- `odoo-dev` : ton environnement Docker Odoo, documenté.
+- `odoo-estate` : le module immobilier du tutoriel, avec tests.
 - `awesome_owl` et `awesome_dashboard` : les tutoriels OWL.
-- `odoo-petshop` : ton module animalerie (tests, README, vidéo en anglais).
-- `stockpet` : ton application React/Node/PostgreSQL (API, interface, CI, déploiement).
-- Une contribution (même petite) à un module OCA.
+- `odoo-petshop` : ton module animalerie (tests, intégration Shopify, rapport, assistant, README, vidéo en anglais).
+- `stockpet` : ton API Node/TypeScript/PostgreSQL (backend `v0.1`).
+- Une contribution à un module OCA.
+
+**Phrase à savoir dire en entretien :**
+
+> « I have two years of experience as a developer in an agency, and I used Odoo Inventory every day as a warehouse operator. I'm now specializing in Odoo development: I completed the official tutorials and built a pet shop module that extends products and stock, with computed fields, security rules, a PDF report, a wizard, a Shopify webhook integration with idempotency, and tests. »
