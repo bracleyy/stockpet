@@ -1,10 +1,18 @@
 import { Router } from "express";
 import { pool } from "../db/pool.js";
 import { createProductSchema } from "../schemas/product.js";
+import { authorize } from "../middleware/authorize.js";
+import type { Request } from "express";
 
 export const productsRouter = Router();
+function withoutPrice(product: Record<string, unknown>) {
+    // Retiré exprès : le vendeur ne doit pas voir le prix d'achat
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { purchase_price_cents, ...safeProduct } = product;
+    return safeProduct;
+  }
 
-productsRouter.get("/", async (req, res) => {
+productsRouter.get("/",authorize("admin", "manager", "seller"), async (req, res) => {
   const page = Number(req.query.page) || 1;
   const pageSize = Math.min(Number(req.query.pageSize) || 20, 100);
   const offset = (page - 1) * pageSize;
@@ -86,15 +94,21 @@ productsRouter.get("/", async (req, res) => {
      ${where}`,
     params,
   );
+  const user = (req as Request & { user?: { id: string; role: string } }).user;
+  let items = result.rows;
 
+  if (user?.role === "seller") {
+    items = items.map((p) => withoutPrice(p));
+  }
+  
   res.json({
-    items: result.rows,
+    items: items,
     total: countResult.rows[0].total,
     page,
     pageSize,
   });
 });
-productsRouter.post("/", async (req, res) => {
+productsRouter.post("/",authorize("admin", "manager"), async (req, res) => {
     const parsed = createProductSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({
@@ -133,16 +147,23 @@ productsRouter.post("/", async (req, res) => {
       throw err;
     }
   });
-productsRouter.get("/:id", async (req, res) => {
+productsRouter.get("/:id",authorize("admin", "manager", "seller"), async (req, res) => {
   const { id } = req.params;
   const result = await pool.query("SELECT * FROM products WHERE id = $1 AND is_active = true", [id]);
   if (result.rows.length === 0) {
     res.status(404).json({ error: "Product not found" });
   } else {
-    res.json(result.rows[0]);
+    const user = (req as Request & { user?: { id: string; role: string } }).user;
+    if (user?.role==="seller") {
+        res.json(withoutPrice(result.rows[0]));
+    } else{
+        res.json(result.rows[0]);
+    }
+
+
   }
 });
-productsRouter.patch("/:id", async (req, res) => {
+productsRouter.patch("/:id",authorize("admin", "manager"), async (req, res) => {
     const { id } = req.params;
     const {
       name = null,
@@ -171,7 +192,7 @@ productsRouter.patch("/:id", async (req, res) => {
     res.json(result.rows[0]);
   });
   
-  productsRouter.delete("/:id", async (req, res) => {
+  productsRouter.delete("/:id",authorize("admin", "manager"), async (req, res) => {
     const { id } = req.params;
     const result = await pool.query(
       `UPDATE products

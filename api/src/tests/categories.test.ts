@@ -46,8 +46,11 @@ describe("categories", () => {
   it("updates a categorie", async () => {
     const app = createApp();
     const auth = bearer(await loginAsAdmin(app));
-    const list = await request(app).get("/categories").set(auth);
-    const id = list.body[0].id;
+    const created = await request(app)
+      .post("/categories")
+      .set(auth)
+      .send({ name: `RENAME-${Date.now()}` });
+    const id = created.body.id;
     const name = `nom-modifie-${Date.now()}`;
 
     const res = await request(app)

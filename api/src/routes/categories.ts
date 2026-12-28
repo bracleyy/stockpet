@@ -1,14 +1,15 @@
 import { Router } from "express";
 import { pool } from "../db/pool.js";
 import { createCategorySchema } from "../schemas/categorie.js";
+import { authorize } from "../middleware/authorize.js";
 export const categoriesRouter = Router(); 
 
-categoriesRouter.get("/", async (_req, res) => {
+categoriesRouter.get("/", authorize("admin", "manager", "seller"), async (_req, res) => {
     const result = await pool.query("SELECT * FROM categories WHERE is_active = true");
     res.json(result.rows);
 });
  
-categoriesRouter.post("/", async (req, res) => {
+categoriesRouter.post("/", authorize("admin", "manager"), async (req, res) => {
     const parsed = createCategorySchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({
@@ -35,7 +36,7 @@ categoriesRouter.post("/", async (req, res) => {
       throw err;
     }
 });
-categoriesRouter.get("/:id", async (req , res) =>{
+categoriesRouter.get("/:id", authorize("admin", "manager", "seller"), async (req , res) =>{
     const{ id } = req.params ;
     const result = await pool.query("SELECT * FROM categories WHERE id = $1 AND is_active = true",[id]);
     if(result.rows.length ===0){
@@ -45,7 +46,7 @@ categoriesRouter.get("/:id", async (req , res) =>{
         res.json(result.rows[0]);
     }
 });
-categoriesRouter.patch("/:id" , async (req , res) =>{
+categoriesRouter.patch("/:id" , authorize("admin", "manager"), async (req , res) =>{
     const {id} = req.params;
     const{
         name = null,
@@ -64,7 +65,7 @@ categoriesRouter.patch("/:id" , async (req , res) =>{
       }
       res.json(result.rows[0]);
     });
-categoriesRouter.delete("/:id", async (req, res) => {
+categoriesRouter.delete("/:id", authorize("admin", "manager"), async (req, res) => {
   const { id } = req.params;
 
   const linked = await pool.query(

@@ -7,6 +7,7 @@ import { suppliersRouter } from "./routes/suppliers.js";
 import { customersRouter } from "./routes/customers.js";
 import { authRouter } from "./routes/auth.js";
 import { authenticate } from "./middleware/authenticate.js";
+import { authorize } from "./middleware/authorize.js";
 
 
 export function createApp() {
@@ -19,7 +20,7 @@ export function createApp() {
 
   app.use("/products", productsRouter);
   app.use("/categories", categoriesRouter);
-  app.use("/suppliers", suppliersRouter);
+  app.use("/suppliers", authorize("admin", "manager"), suppliersRouter);
   app.use("/customers", customersRouter);
 
   return app;

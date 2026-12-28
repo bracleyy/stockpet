@@ -2,9 +2,20 @@ import { describe, it, expect } from "vitest";
 import request from "supertest";
 import { createApp } from "../app.js";
 import { pool } from "../db/pool.js";
-import { loginAsAdmin, bearer } from "./helpers/auth.js";
+import { loginAsAdmin, loginAsSeller, bearer } from "./helpers/auth.js";
 
 describe("GET /products", () => {
+    it("hides purchase price from sellers", async () => {
+        const app = createApp();
+        const token = await loginAsSeller(app);
+        const res = await request(app).get("/products").set(bearer(token));
+    
+        expect(res.status).toBe(200);
+        expect(res.body.items.length).toBeGreaterThan(0);
+        for (const product of res.body.items) {
+            expect(product.purchase_price_cents).toBeUndefined();
+          }
+      });
   it("returns status ok", async () => {
     const app = createApp();
     const auth = bearer(await loginAsAdmin(app));
