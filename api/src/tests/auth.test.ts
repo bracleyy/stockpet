@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import request from "supertest";
 import jwt from "jsonwebtoken";
 import { createApp } from "../app.js";
-import { loginAsAdmin, bearer } from "./helpers/auth.js";
+import { loginAsAdmin,loginAsSeller, bearer } from "./helpers/auth.js";
 
 describe("auth", () => {
   it("logs in with valid credentials", async () => {
@@ -72,6 +72,19 @@ describe("auth", () => {
     const res = await request(app)
       .get("/products")
       .set(bearer(expired));
+    expect(res.status).toBe(401);
+  });
+  it("rejects a token whose role was changed", async () => {
+    const app = createApp();
+    const token = await loginAsSeller(app);
+
+    const [header, payload, signature] = token.split(".");                    // couper en 3 morceaux
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString());    // lire le contenu
+    data.role = "admin";                                                     // tricher
+    const fakePayload = Buffer.from(JSON.stringify(data)).toString("base64url");
+    const fakeToken = `${header}.${fakePayload}.${signature}`;                // recoller
+
+    const res = await request(app).get("/products").set(bearer(fakeToken));
     expect(res.status).toBe(401);
   });
 
