@@ -59,6 +59,7 @@ productsRouter.get("/",authorize("admin", "manager", "seller"), async (req, res)
     created_at: "created_at",
   };
 
+  const user = (req as Request & { user?: { id: string; role: string } }).user;
   let orderBy = "created_at DESC";
   const sortRaw = typeof req.query.sort === "string" ? req.query.sort : "";
   if (sortRaw) {
@@ -75,7 +76,15 @@ productsRouter.get("/",authorize("admin", "manager", "seller"), async (req, res)
         },
       });
     }
-
+    if (user?.role === "seller" && column === "purchase_price_cents") {
+        return res.status(403).json({
+          error: {
+            code: "FORBIDDEN",
+            message: "Insufficient permissions",
+            details: null,
+          },
+        });
+      }
     orderBy = `${column} ${descending ? "DESC" : "ASC"}`;
   }
 
@@ -94,7 +103,6 @@ productsRouter.get("/",authorize("admin", "manager", "seller"), async (req, res)
      ${where}`,
     params,
   );
-  const user = (req as Request & { user?: { id: string; role: string } }).user;
   let items = result.rows;
 
   if (user?.role === "seller") {

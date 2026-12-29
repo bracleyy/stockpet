@@ -16,6 +16,13 @@ describe("GET /products", () => {
             expect(product.purchase_price_cents).toBeUndefined();
           }
       });
+      it("forbids sellers from sorting by purchase price", async () => {
+        const app = createApp();
+        const token = await loginAsSeller(app);
+        const res = await request(app).get("/products?sort=purchase_price_cents").set(bearer(token));
+
+        expect(res.status).toBe(403);
+    });
   it("returns status ok", async () => {
     const app = createApp();
     const auth = bearer(await loginAsAdmin(app));
